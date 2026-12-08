@@ -17,6 +17,7 @@ public class SgipUnbindRequestMessageHandler extends SimpleChannelInboundHandler
 	@Override
 	protected void channelRead0(final ChannelHandlerContext ctx, SgipUnbindRequestMessage msg) throws Exception {
 		SgipUnbindResponseMessage resp = new SgipUnbindResponseMessage(msg.getHeader());
+		resp.setTimestamp(msg.getTimestamp()); // interop patch: echo request sequence timestamp
 		ChannelFuture future = ctx.channel().writeAndFlush(resp);
 		final ChannelHandlerContext finalctx = ctx;
 		future.addListeners(new GenericFutureListener(){

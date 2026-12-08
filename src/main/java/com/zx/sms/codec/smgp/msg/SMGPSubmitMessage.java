@@ -222,7 +222,7 @@ public class SMGPSubmitMessage extends SMGPBaseMessage implements LongSMSMessage
 		feeCode = new String(ByteUtil.rtrimBytes(tmp));
 		offset += 6;
 
-		if(0x13 != version) {
+		if(0x13 == version) {
 			tmp = new byte[6];
 			System.arraycopy(bodyBytes, offset, tmp, 0, 6);
 			fixedFee = new String(ByteUtil.rtrimBytes(tmp));
@@ -288,7 +288,7 @@ public class SMGPSubmitMessage extends SMGPBaseMessage implements LongSMSMessage
 	@Override
 	protected byte[] getBody(int version) throws Exception {
 		int msgLength = bMsgContent.length;
-		int len =0+1 + 1 + 1 + 10 + 2 + 6 + (0x13 != version ? 6 : 0 ) + 1 + 17 + 17 + 21 + 21 + 1 + 21* destTermIdCount + 1 + msgLength + 8;
+		int len =0+1 + 1 + 1 + 10 + 2 + 6 + (0x13 == version ? 6 : 0 ) + 1 + 17 + 17 + 21 + 21 + 1 + 21* destTermIdCount + 1 + msgLength + 8;
 		int offset = 0;
 		byte[] bodyBytes = new byte[len];
 		bodyBytes[offset] = msgType;
@@ -309,7 +309,7 @@ public class SMGPSubmitMessage extends SMGPBaseMessage implements LongSMSMessage
 		ByteUtil.rfillBytes(feeCode.getBytes(), 6, bodyBytes, offset);
 		offset += 6;
 
-		if(0x13 != version) {
+		if(0x13 == version) {
 			ByteUtil.rfillBytes(fixedFee.getBytes(), 6, bodyBytes, offset);
 			offset += 6;
 		}
