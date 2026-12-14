@@ -47,7 +47,7 @@ public class TestSMGPEndPoint {
 
 		child.setValid(true);
 		child.setChannelType(ChannelType.DUPLEX);
-		child.setClientVersion((byte) 0x13);
+		child.setClientVersion((byte) 0x30);
 		child.setMaxChannels((short) 3);
 		child.setRetryWaitTimeSec((short) 30);
 		child.setMaxRetryCnt((short) 3);
@@ -72,7 +72,7 @@ public class TestSMGPEndPoint {
 		client.setRetryWaitTimeSec((short) 100);
 		client.setUseSSL(false);
 		client.setReSendFailMsg(TestConstants.isReSendFailMsg);
-		client.setClientVersion((byte) 0x13);
+		client.setClientVersion((byte) 0x30);
 //		client.setWriteLimit(200);
 //		client.setReadLimit(200);
 		List<BusinessHandlerInterface> clienthandlers = new ArrayList<BusinessHandlerInterface>();

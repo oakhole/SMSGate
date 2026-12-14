@@ -26,7 +26,7 @@ public  abstract class AbstractSMGPTestMessageCodec<T> {
 	});
 	
 	protected int getversion() {
-		return 0x13;
+		return 0x30;
 	}
 	
 	protected void doinitChannel(Channel ch){

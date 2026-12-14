@@ -24,6 +24,7 @@ public class TestSMGPSubmitMessage extends AbstractSMGPTestMessageCodec<SMGPSubm
 		msg.setMsgContent("第一种：通过注解@PostConstruct 和 @PreDestroy 方法 实现初始化和销毁bean之前进行的操作");
 		msg.setSrcTermId("10000988");
 		msg.setMsgSrc("901988");
+		msg.setFixedFee("012345");
 		test0(msg);
 	}
 	
@@ -78,6 +79,7 @@ public class TestSMGPSubmitMessage extends AbstractSMGPTestMessageCodec<SMGPSubm
 		buf.release();
 		SMGPSubmitMessage result = decode(newbuf);
 		System.out.println(result);
+		Assert.assertEquals("012345", result.getFixedFee());
 		Assert.assertEquals(msg.getSequenceNo(), result.getSequenceNo());
 		
 		Assert.assertEquals(msg.getMsgContent(), result.getMsgContent());
@@ -111,7 +113,7 @@ public class TestSMGPSubmitMessage extends AbstractSMGPTestMessageCodec<SMGPSubm
 		ByteBuf data = Unpooled.wrappedBuffer(arr);
 		try {
 			SMGPSubmitMessage result = new SMGPSubmitMessage();
-			result.fromBytes(arr, 0x13);
+			result.fromBytes(arr, 0x13); // 旧版抓包不含 FixedFee。
 			Assert.assertEquals("ABC", result.getMServiceId());
 
 		}catch(Exception ex) {
